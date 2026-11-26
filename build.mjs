@@ -53,7 +53,7 @@ function jsonLd(c) {
     jobTitle: c.role,
     description: c.description,
     url: SITE.url + c.path,
-    image: `${SITE.url}${IMG}husam-suit.webp`,
+    image: `${SITE.url}${IMG}husam-hero.webp`,
     email: `mailto:${SITE.email}`,
     telephone: SITE.phone,
     address: { "@type": "PostalAddress", addressCountry: "SA" },
@@ -234,7 +234,7 @@ function render(c) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${fonts}">
-<link rel="preload" as="image" href="${IMG}husam-suit.webp" fetchpriority="high">
+<link rel="preload" as="image" href="${IMG}husam-hero.webp" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/style.css?v=${cssV}">
 ${jsonLd(c)}
 </head>
@@ -271,7 +271,7 @@ ${jsonLd(c)}
     </div>
     <figure class="hero-pic print">
       <div class="print-box"><span class="print-frame" aria-hidden="true"></span>
-      <div class="print-photo"><img src="${IMG}husam-suit.webp" alt="${esc(c.hero.photoAlt)}" width="690" height="862" fetchpriority="high"></div></div>
+      <div class="print-photo"><img src="${IMG}husam-hero.webp" alt="${esc(c.hero.photoAlt)}" width="690" height="862" fetchpriority="high"></div></div>
       <div class="award-chip">${icon("award")}<span><b>${c.hero.award}</b><small>${c.hero.awardOrg} · ${c.hero.awardYear}</small></span></div>
       <figcaption class="print-cap"><span>${c.hero.capLoc}</span><span class="on">${c.hero.capRole}</span></figcaption>
     </figure>
