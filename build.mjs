@@ -91,7 +91,7 @@ function render(c) {
     .join("");
 
   const marqueeItems = ["Meta Ads", "Google Ads", "TikTok", "Snapchat", "Instagram", "YouTube", "WordPress", "Photoshop", "Premiere Pro", "Illustrator", "Google Analytics", "SEO", "AI Marketing"];
-  const BRANDS = ["Festival Land Ajman", "Happy Lands", "Kayla Medical Center", "Bariq"];
+  const BRANDS = [["Festival Land Ajman", "festival-land", "فيستيفال لاند عجمان"], ["Happy Lands", "happy-lands", "هابي لاندز"], ["Bariq", "bariq", "البريق"], ["Kayla Medical Center", "kayla", "مركز كايلا الطبي"], ["Anatomi", "anatomi", "أناتومي"]];
   const marquee = marqueeItems.map((m) => `<span>${m}</span><i aria-hidden="true">✦</i>`).join("");
 
   const services = c.services.items
@@ -250,7 +250,7 @@ ${jsonLd(c)}
     <div class="nav-act">
       <a class="lang" href="${c.other}" hreflang="${isAr ? "en" : "ar"}" lang="${isAr ? "en" : "ar"}">${c.otherLabel}</a>
       <a class="btn btn-sm" href="#contact">${c.hire}</a>
-      <button class="burger" aria-label="${c.a11y.menu}"aria-expanded="false" aria-controls="menu">${icon("menu")}</button>
+      <button class="burger" aria-label="${c.a11y.menu}" aria-expanded="false" aria-controls="menu">${icon("menu")}</button>
     </div>
   </div>
 </header>
@@ -279,7 +279,7 @@ ${jsonLd(c)}
   <div class="wrap"><ul class="stats">${stats}</ul></div>
 </section>
 
-<div class="brands"><div class="wrap brands-in"><p class="brands-k">${c.brandsLabel}</p><ul dir="ltr">${BRANDS.map((x) => `<li>${x}</li>`).join("")}</ul></div></div>
+<div class="brands"><div class="wrap brands-in"><p class="brands-k">${c.brandsLabel}</p><ul dir="ltr">${BRANDS.map(([en, f, ar], i) => { const n = c.lang === "ar" ? ar : en; return `<li class="reveal" style="--d:${i * 60}ms"><img src="${IMG}brands/${f}.webp" alt="${n}" width="480" height="300" loading="lazy" decoding="async"><span>${n}</span></li>`; }).join("")}</ul></div></div>
 
 <section class="sec" id="about">
   <div class="wrap about">
