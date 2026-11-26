@@ -596,6 +596,12 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .shots .shot img { width: 100%; height: auto; max-height: none; object-fit: contain; }
 .shots .shot figcaption { font-size: 13.5px; padding: 12px 16px; }
 @media (max-width: 900px) { .shots { grid-template-columns: 1fr; } .shots .shot:nth-child(4) { grid-column: auto; grid-row: auto; } }
+/* Wide KPI strips: keep numbers legible on phones by scrolling sideways instead of shrinking */
+@media (max-width: 640px) {
+  .shots .shot.strip .zoom { justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .shots .shot.strip img { width: 620px; min-width: 620px; max-width: none; }
+  .shots .shot.strip .zoom:hover img { transform: none; }
+}
 
 /* ===== Sticky section titles on wide screens ===== */
 @media (min-width: 1081px) { .about > div:first-child { position: sticky; top: 110px; align-self: start; } }

@@ -215,6 +215,7 @@ export const content = {
     },
     footer: { motto: ["Strategy", "Creativity", "Technology", "Results"], rights: "All rights reserved.", top: "Back to top" },
     lightboxClose: "Close",
+    a11y: { mainNav: "Main", menu: "Menu", viewer: "Image viewer" },
     knowsAbout: ["Digital Marketing", "Paid Advertising", "Meta Ads", "Google Ads", "Social Media Management", "Content Creation", "Graphic Design", "Video Production", "WordPress", "SEO", "Influencer Marketing"],
   },
 
@@ -419,6 +420,7 @@ export const content = {
     },
     footer: { motto: ["استراتيجية", "إبداع", "تقنية", "نتائج"], rights: "جميع الحقوق محفوظة.", top: "العودة للأعلى" },
     lightboxClose: "إغلاق",
+    a11y: { mainNav: "القائمة الرئيسية", menu: "القائمة", viewer: "عارض الصور" },
     knowsAbout: ["التسويق الرقمي", "الإعلانات الممولة", "Meta Ads", "Google Ads", "إدارة السوشيال ميديا", "صناعة المحتوى", "التصميم الجرافيكي", "المونتاج", "WordPress", "SEO"],
   },
 };

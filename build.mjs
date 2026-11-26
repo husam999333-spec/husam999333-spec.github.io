@@ -9,6 +9,7 @@ const today = new Date().toISOString().slice(0, 10);
 const ver = (f) => createHash("md5").update(readFileSync(f)).digest("hex").slice(0, 8);
 const cssV = ver("assets/css/style.css");
 const jsV = ver("assets/js/main.js");
+const cvV = ver(SITE.cv.slice(1));
 
 const ICONS = {
   megaphone: '<path d="M3 11v2a2 2 0 0 0 2 2h1l3 5h2l-1.5-5H12l7 4V5l-7 4H5a2 2 0 0 0-2 2Z"/><path d="M21 10v4"/>',
@@ -61,7 +62,6 @@ function jsonLd(c) {
     knowsAbout: c.knowsAbout,
     knowsLanguage: ["ar", "en"],
     sameAs: [SITE.linkedin],
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Sudan Academy for Banking & Financial Sciences" },
     hasCredential: c.education.certs.filter((x) => x.url).map((x) => ({ "@type": "EducationalOccupationalCredential", name: x.t, credentialCategory: "certificate", url: x.url, recognizedBy: { "@type": "Organization", name: x.org.split(" · ")[0] } })),
   };
   const page = {
@@ -126,7 +126,8 @@ function render(c) {
   const adsShots = c.ads.shots
     .map((p) => {
       const [w, h] = adDims[p.src];
-      return `<figure class="shot reveal"><button class="zoom" data-full="${IMG}${p.src}" data-cap="${esc(p.cap)}">${img(p.src.replace(".webp", "-c.webp"), p.cap, w, h)}</button><figcaption>${p.cap}</figcaption></figure>`;
+      const strip = w / h > 5; // very wide KPI strips: keep readable on phones
+      return `<figure class="shot reveal${strip ? " strip" : ""}"><button class="zoom"${strip ? ' dir="ltr"' : ""} data-full="${IMG}${p.src}" data-cap="${esc(p.cap)}">${img(p.src.replace(".webp", "-c.webp"), p.cap, w, h)}</button><figcaption>${p.cap}</figcaption></figure>`;
     })
     .join("");
 
@@ -243,13 +244,13 @@ ${jsonLd(c)}
 <header class="nav" id="top">
   <div class="wrap nav-in">
     <a class="logo" href="${c.path}" aria-label="${c.name}">${LOGO_MARK}<span class="logo-name"><b>${c.first.toUpperCase()}</b><b>${c.last.toUpperCase()}</b></span></a>
-    <nav class="links" id="menu" aria-label="Main">
+    <nav class="links" id="menu" aria-label="${c.a11y.mainNav}">
       <a href="#about">${N.about}</a><a href="#services">${N.services}</a><a href="#work">${N.work}</a><a href="#experience">${N.experience}</a><a href="#contact">${N.contact}</a>
     </nav>
     <div class="nav-act">
       <a class="lang" href="${c.other}" hreflang="${isAr ? "en" : "ar"}" lang="${isAr ? "en" : "ar"}">${c.otherLabel}</a>
       <a class="btn btn-sm" href="#contact">${c.hire}</a>
-      <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">${icon("menu")}</button>
+      <button class="burger" aria-label="${c.a11y.menu}"aria-expanded="false" aria-controls="menu">${icon("menu")}</button>
     </div>
   </div>
 </header>
@@ -265,7 +266,7 @@ ${jsonLd(c)}
       <p class="lead">${c.hero.sub}</p>
       <div class="ctas">
         <a class="btn" href="#work">${c.hero.cta1} ${icon("arrow")}</a>
-        <a class="btn btn-ghost" href="${SITE.cv}" download>${icon("download")} ${c.hero.cta2}</a>
+        <a class="btn btn-ghost" href="${SITE.cv}?v=${cvV}" download="${SITE.cv.split("/").pop()}">${icon("download")} ${c.hero.cta2}</a>
       </div>
     </div>
     <figure class="hero-pic print">
@@ -390,7 +391,7 @@ ${jsonLd(c)}
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="${c.a11y.viewer}" hidden>
   <button class="lb-x" aria-label="${c.lightboxClose}">${icon("close")}</button>
   <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><figcaption></figcaption></figure>
 </div>
