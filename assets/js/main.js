@@ -38,10 +38,10 @@
   // Count-up stats
   const counters = d.querySelectorAll("[data-count]");
   const run = (el) => {
-    const end = +el.dataset.count, t0 = performance.now(), dur = 1400;
+    const end = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1400;
     const step = (t) => {
       const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(end * e);
+      el.textContent = (end * e).toFixed(dec);
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);

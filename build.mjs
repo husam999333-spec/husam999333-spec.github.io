@@ -86,7 +86,7 @@ function render(c) {
 
   const stats = c.stats
     .map(
-      (s) => `<li class="stat reveal"><b class="stat-n" dir="ltr"><span>${s.pre}</span><span data-count="${s.n}">${s.n}</span><span>${s.suf}</span></b><span class="stat-l">${s.label}</span></li>`
+      (s) => `<li class="stat reveal"><b class="stat-n" dir="ltr"><span>${s.pre}</span><span data-count="${s.n}"${s.dec ? ` data-dec="${s.dec}"` : ""}>${s.n}</span><span>${s.suf}</span></b><span class="stat-l">${s.label}</span></li>`
     )
     .join("");
 
