@@ -195,7 +195,7 @@ export const content = {
     education: {
       kicker: "Education & certifications",
       title: "Always learning. <em>Always growing.</em>",
-      degree: { t: "B.Sc. (Honours) in Information Technology", org: "Sudan Academy for Banking & Financial Sciences", when: "Graduated Feb 2020", img: "bsc" },
+      degree: { t: "B.Sc. (Honours) in Information Technology", org: "Sudan Academy for Banking & Financial Sciences", when: "2016 — 2019 · Graduated Jan 2019", img: "bsc" },
       idLabel: "Credential ID", verify: "Verify", view: "View certificate",
       certs: [
         { t: "Google Digital Marketing & E-commerce", kind: "Professional Certificate · 8 courses", org: "Google · Coursera", when: "Apr 2026", id: "5A8J3SFFQGD5", img: "gdm", url: "https://coursera.org/verify/professional-cert/5A8J3SFFQGD5" },
@@ -400,7 +400,7 @@ export const content = {
     education: {
       kicker: "التعليم والشهادات",
       title: "أتعلّم دائمًا. <em>وأتطوّر دائمًا.</em>",
-      degree: { t: "بكالوريوس (مع مرتبة الشرف) في تقنية المعلومات", org: "أكاديمية السودان للعلوم المصرفية والمالية", when: "تخرّج فبراير 2020", img: "bsc" },
+      degree: { t: "بكالوريوس (مع مرتبة الشرف) في تقنية المعلومات", org: "أكاديمية السودان للعلوم المصرفية والمالية", when: "2016 — 2019 · تخرّج يناير 2019", img: "bsc" },
       idLabel: "رقم الشهادة", verify: "تحقّق", view: "عرض الشهادة",
       certs: [
         { t: "Google Digital Marketing & E-commerce", kind: "شهادة احترافية · 8 دورات", org: "Google · Coursera", when: "أبريل 2026", id: "5A8J3SFFQGD5", img: "gdm", url: "https://coursera.org/verify/professional-cert/5A8J3SFFQGD5" },
