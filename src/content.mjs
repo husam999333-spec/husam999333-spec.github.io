@@ -18,7 +18,7 @@ export const content = {
     lang: "en", dir: "ltr", path: "/", other: "/ar/", otherLabel: "عربي",
     title: "Husam Abdelfatah | Digital Marketing Specialist, Saudi Arabia",
     description:
-      "Digital Marketing Specialist in Saudi Arabia, 6+ years. Helped grow Festival Land Ajman's seasonal visitors from 500K+ to 1.2M+ and its followers to 55K.",
+      "Digital Marketing Specialist in Saudi Arabia, 6+ years. Helped grow Festival Land Ajman's seasonal visitors from 500K to 1.2M+ and its followers to 55K.",
     ogLocale: "en_US",
     name: "Husam Abdelfatah", first: "Husam", last: "Abdelfatah",
     role: "Digital Marketing & Creative Specialist",
@@ -28,7 +28,7 @@ export const content = {
     hero: {
       eyebrow: "Digital Marketing & Creative Specialist · Saudi Arabia",
       title: ["Turning ideas into", "digital experiences", "that <em>grow brands.</em>"],
-      sub: "6+ years planning paid campaigns, creating content and building websites — turning audience attention into measurable results. Most recently, I helped grow Festival Land Ajman's seasonal visitors from 500K+ to over 1.2M, lifting peak-day visitors from 4K to 12K and growing its followers from 4K to 55K in the same season.",
+      sub: "6+ years planning paid campaigns, creating content and building websites — turning audience attention into measurable results. Most recently, I helped grow Festival Land Ajman's seasonal visitors from 500K to over 1.2M, lifting peak-day visitors from 4K to 12K and growing its followers from 4K to 55K in the same season.",
       cta1: "See my work", cta2: "Download CV",
       badge: "Open to new opportunities",
       photoAlt: "Husam Abdelfatah, Digital Marketing Specialist, smiling in a navy suit and light blue shirt",
@@ -38,7 +38,7 @@ export const content = {
     brandsLabel: "Brands I've worked with",
     stats: [
       { n: 6, pre: "", suf: "+", label: "Years in digital marketing" },
-      { n: 1.2, dec: 1, pre: "", suf: "M+", label: "Seasonal visitors, up from 500K+" },
+      { n: 1.2, dec: 1, pre: "", suf: "M+", label: "Seasonal visitors, up from 500K" },
       { n: 55, pre: "", suf: "K", label: "Followers grown from 4K in one season" },
       { n: 100, pre: "", suf: "+", label: "Ad campaigns managed" },
       { n: 200, pre: "AED ", suf: "K+", label: "Ad budget managed" },
@@ -76,7 +76,7 @@ export const content = {
       title: "One season of growth. <em>Real strategy, real results.</em>",
       intro: "From building the foundation to scaling the audience — a full digital transformation that turned visibility into measurable impact for one of Ajman's leading family entertainment destinations.",
       results: [
-        { big: "1.2M+", label: "Seasonal visitors — more than double the previous season (500K+)" },
+        { big: "1.2M+", label: "Seasonal visitors — more than double the previous season (500K)" },
         { big: "4K → 12K", label: "Visitors on the peak day of the season" },
         { big: "4K → 55K", label: "Instagram followers in one season" },
         { big: "4M+", label: "Video views across platforms" },
@@ -89,7 +89,7 @@ export const content = {
       impact: [
         ["Strong brand visibility", "Festival Land became a top-of-mind destination in Ajman."],
         ["Higher engagement", "An engaged community and loyal followers across platforms."],
-        ["Visitors more than doubled", "Seasonal visitors grew from 500K+ to 1.2M+ and peak days from 4K to 12K — digital growth turned into real footfall and sales."],
+        ["Visitors more than doubled", "Seasonal visitors grew from 500K to 1.2M+ and peak days from 4K to 12K — digital growth turned into real footfall and sales."],
         ["Sustainable growth", "A scalable digital system built for continuous results."],
       ],
       proofTitle: "Proof of growth",
@@ -224,7 +224,7 @@ export const content = {
     lang: "ar", dir: "rtl", path: "/ar/", other: "/", otherLabel: "EN",
     title: "حسام عبدالفتاح | أخصائي تسويق رقمي في السعودية",
     description:
-      "أخصائي تسويق رقمي وصناعة محتوى في السعودية بخبرة 6+ سنوات. ساهم في رفع زوار فيستيفال لاند عجمان في الموسم من أكثر من 500 ألف إلى 1.2 مليون ونمّى متابعيه إلى 55 ألف.",
+      "أخصائي تسويق رقمي وصناعة محتوى في السعودية بخبرة 6+ سنوات. ساهم في رفع زوار فيستيفال لاند عجمان في الموسم من 500 ألف إلى 1.2 مليون ونمّى متابعيه إلى 55 ألف.",
     ogLocale: "ar_SA",
     name: "حسام عبدالفتاح", first: "حسام", last: "عبدالفتاح",
     role: "أخصائي تسويق رقمي وصناعة محتوى",
@@ -234,7 +234,7 @@ export const content = {
     hero: {
       eyebrow: "أخصائي تسويق رقمي وصناعة محتوى · السعودية",
       title: ["أحوّل الأفكار إلى", "تجارب رقمية", "<em>تُنمّي العلامات التجارية.</em>"],
-      sub: "أكثر من 6 سنوات في تخطيط الحملات الإعلانية الممولة، وصناعة المحتوى، وبناء المواقع، وتحويل اهتمام الجمهور إلى نتائج قابلة للقياس. وآخر إنجازاتي: المساهمة في رفع زوار فيستيفال لاند عجمان في الموسم من أكثر من 500 ألف إلى أكثر من 1.2 مليون زائر، وزوار أعلى يوم من 4 آلاف إلى 12 ألف، مع تنمية متابعيه من 4 آلاف إلى 55 ألف خلال الموسم نفسه.",
+      sub: "أكثر من 6 سنوات في تخطيط الحملات الإعلانية الممولة، وصناعة المحتوى، وبناء المواقع، وتحويل اهتمام الجمهور إلى نتائج قابلة للقياس. وآخر إنجازاتي: المساهمة في رفع زوار فيستيفال لاند عجمان في الموسم من 500 ألف إلى أكثر من 1.2 مليون زائر، وزوار أعلى يوم من 4 آلاف إلى 12 ألف، مع تنمية متابعيه من 4 آلاف إلى 55 ألف خلال الموسم نفسه.",
       cta1: "شاهد أعمالي", cta2: "تحميل السيرة الذاتية",
       badge: "متاح لفرص عمل جديدة",
       photoAlt: "حسام عبدالفتاح، أخصائي تسويق رقمي، مبتسمًا ببدلة كحلية وقميص أزرق فاتح",
@@ -244,7 +244,7 @@ export const content = {
     brandsLabel: "علامات تجارية عملت معها",
     stats: [
       { n: 6, pre: "", suf: "+", label: "سنوات في التسويق الرقمي" },
-      { n: 1.2, dec: 1, pre: "", suf: "M+", label: "زائر في الموسم بعد أن كانوا أكثر من 500 ألف" },
+      { n: 1.2, dec: 1, pre: "", suf: "M+", label: "زائر في الموسم بعد أن كانوا 500 ألف" },
       { n: 55, pre: "", suf: "K", label: "متابع خلال موسم بعد أن كانوا 4K" },
       { n: 100, pre: "", suf: "+", label: "حملة إعلانية" },
       { n: 200, pre: "AED ", suf: "K+", label: "ميزانيات إعلانية تمت إدارتها" },
@@ -282,7 +282,7 @@ export const content = {
       title: "موسم واحد من النمو. <em>استراتيجية حقيقية ونتائج حقيقية.</em>",
       intro: "من بناء الأساس إلى توسيع قاعدة الجمهور؛ رحلة تحول رقمي متكاملة حوّلت الظهور إلى أثر ملموس لإحدى أبرز وجهات الترفيه العائلي في عجمان.",
       results: [
-        { big: "1.2M+", label: "زائر في الموسم — أكثر من ضعف الموسم السابق الذي تجاوز 500 ألف" },
+        { big: "1.2M+", label: "زائر في الموسم — أكثر من ضعف الموسم السابق (500 ألف)" },
         { big: "4K → 12K", label: "زائر في أعلى يوم خلال الموسم" },
         { big: "4K → 55K", label: "متابع على إنستغرام خلال موسم واحد" },
         { big: "4M+", label: "مشاهدة فيديو عبر المنصات" },
@@ -295,7 +295,7 @@ export const content = {
       impact: [
         ["حضور قوي للعلامة", "أصبح فيستيفال لاند الوجهة الأولى في أذهان جمهور عجمان."],
         ["تفاعل أعلى", "مجتمع متفاعل ومتابعون أوفياء عبر المنصات."],
-        ["أكثر من ضعف الزوار", "ارتفع زوار الموسم من أكثر من 500 ألف إلى أكثر من 1.2 مليون، وأعلى يوم من 4 آلاف إلى 12 ألف؛ نمو رقمي انعكس على الحضور والمبيعات على أرض الواقع."],
+        ["أكثر من ضعف الزوار", "ارتفع زوار الموسم من 500 ألف إلى أكثر من 1.2 مليون، وأعلى يوم من 4 آلاف إلى 12 ألف؛ نمو رقمي انعكس على الحضور والمبيعات على أرض الواقع."],
         ["نمو مستدام", "منظومة رقمية قابلة للتوسع لتحقيق نتائج مستمرة."],
       ],
       proofTitle: "دليل النمو",
