@@ -344,7 +344,7 @@ html[dir="rtl"] .clist b { text-align: right; }
 html[lang="ar"] .motto { letter-spacing: 0; font-size: 14px; }
 .motto i { color: var(--red); font-style: normal; }
 .copy { color: var(--dim); font-size: 13.5px; }
-.totop { font-size: 13.5px; color: var(--muted); }
+.totop { font-size: 13.5px; color: var(--muted); display: inline-block; padding: 12px 4px; }
 .totop:hover { color: var(--text); }
 
 /* Lightbox */

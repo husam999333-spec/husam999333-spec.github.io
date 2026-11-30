@@ -6,7 +6,7 @@ export const SITE = {
   phoneDisplay: "+966 53 018 9972",
   whatsapp: "971558726441",
   whatsappDisplay: "+971 55 872 6441",
-  linkedin: "https://www.linkedin.com/in/husam-abd-alfattah-a73365259/",
+  linkedin: "https://www.linkedin.com/in/husam-abdelfatah/",
   cv: "/assets/Husam-Abdelfatah-CV.pdf",
   festivalIg: "https://www.instagram.com/ajman_festivalland/",
   bariqIg: "https://www.instagram.com/bariq_44/",
@@ -16,9 +16,9 @@ export const SITE = {
 export const content = {
   en: {
     lang: "en", dir: "ltr", path: "/", other: "/ar/", otherLabel: "عربي",
-    title: "Husam Abdelfatah | Digital Marketing & Creative Specialist in Saudi Arabia",
+    title: "Husam Abdelfatah | Digital Marketing Specialist, Saudi Arabia",
     description:
-      "Husam Abdelfatah is a Digital Marketing & Creative Specialist based in Saudi Arabia with 6+ years in paid advertising, social media, content creation and WordPress websites. Helped triple Festival Land Ajman's seasonal visitors (4K → 12K) and grew its followers from 4K to 55K.",
+      "Digital Marketing Specialist in Saudi Arabia, 6+ years. Helped triple Festival Land Ajman's seasonal visitors (4K → 12K) and grow its followers to 55K.",
     ogLocale: "en_US",
     name: "Husam Abdelfatah", first: "Husam", last: "Abdelfatah",
     role: "Digital Marketing & Creative Specialist",
@@ -221,9 +221,9 @@ export const content = {
 
   ar: {
     lang: "ar", dir: "rtl", path: "/ar/", other: "/", otherLabel: "EN",
-    title: "حسام عبدالفتاح | أخصائي تسويق رقمي وصناعة محتوى في السعودية",
+    title: "حسام عبدالفتاح | أخصائي تسويق رقمي في السعودية",
     description:
-      "حسام عبدالفتاح، أخصائي تسويق رقمي وصناعة محتوى مقيم في السعودية بخبرة تزيد عن 6 سنوات في الإعلانات الممولة وإدارة السوشيال ميديا والتصميم ومواقع ووردبريس. ساهم في مضاعفة زوار فيستيفال لاند عجمان في الموسم 3 مرات (من 4 آلاف إلى 12 ألف زائر)، ونمّى متابعيه من 4 آلاف إلى 55 ألف.",
+      "أخصائي تسويق رقمي وصناعة محتوى في السعودية بخبرة 6+ سنوات. ساهم في مضاعفة زوار فيستيفال لاند عجمان 3 مرات في الموسم ونمّى متابعيه إلى 55 ألف.",
     ogLocale: "ar_SA",
     name: "حسام عبدالفتاح", first: "حسام", last: "عبدالفتاح",
     role: "أخصائي تسويق رقمي وصناعة محتوى",
