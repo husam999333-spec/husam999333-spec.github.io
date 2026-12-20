@@ -68,12 +68,28 @@
   const lbImg = lb.querySelector("img");
   const lbCap = lb.querySelector("figcaption");
   let last = null;
-  const close = () => { lb.hidden = true; d.body.style.overflow = ""; last && last.focus(); };
+  const lbVid = lb.querySelector("video");
+  const close = () => {
+    lb.hidden = true; d.body.style.overflow = "";
+    if (lbVid) { lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load(); lbVid.hidden = true; }
+    lbImg.hidden = false; lb.classList.remove("is-video");
+    last && last.focus();
+  };
   d.querySelectorAll(".zoom").forEach((b) =>
     b.addEventListener("click", () => {
       last = b;
-      lbImg.src = b.dataset.full;
-      lbImg.alt = b.dataset.cap || "";
+      const isVid = !!(b.dataset.video && lbVid);
+      lb.classList.toggle("is-video", isVid);
+      lbImg.hidden = isVid;
+      if (isVid) {
+        lbVid.hidden = false;
+        lbVid.src = b.dataset.video;
+        const pr = lbVid.play();
+        if (pr && pr.catch) pr.catch(() => {});
+      } else {
+        lbImg.src = b.dataset.full;
+        lbImg.alt = b.dataset.cap || "";
+      }
       lbCap.textContent = b.dataset.cap || "";
       lb.hidden = false;
       d.body.style.overflow = "hidden";

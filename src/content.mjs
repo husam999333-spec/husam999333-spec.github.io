@@ -108,7 +108,7 @@ export const content = {
         { big: "4.2M", label: "Views in one Meta reporting period" },
         { big: "11,787", label: "Engagements from one campaign at AED 0.02 each" },
         { big: "119", label: "Messaging leads at AED 2.61 per conversation" },
-        { big: "55,521", label: "Followers reached across audiences" },
+        { big: "127.5K", label: "Content interactions in the same Meta period" },
       ],
       shots: [
         { src: "proof/meta-overview.webp", cap: "Meta — campaign overview" },
@@ -128,6 +128,16 @@ export const content = {
       igCta: "View Festival Land on Instagram",
       igLoading: "Loading Instagram post…",
       igOpen: "View this post on Instagram",
+      reelPlay: "Play video",
+      reelTitle: "Recent video work",
+      reelSub: "Reels I produced for Misk Fashion — Al Shatea Mall, Dammam.",
+      reelClient: "Misk Fashion · Al Shatea Mall",
+      reels: [
+        { src: "misk-guide", t: "“Don't go to Al Shatea Mall… before you watch this”" },
+        { src: "misk-soon", t: "Website teaser — “Coming soon”" },
+        { src: "misk-chat", t: "“Nothing to wear!” chat reel" },
+        { src: "misk-receipt", t: "End-of-year sale — up to 80% off" },
+      ],
       posters: [
         { src: "work/lavita.webp", alt: "La Vita Music live at Festival Land Ajman event poster" },
         { src: "work/eid-adha.webp", alt: "Eid Al Adha greeting design for Festival Land Ajman" },
@@ -314,7 +324,7 @@ export const content = {
         { big: "4.2M", label: "مشاهدة خلال فترة تقرير واحدة على ميتا" },
         { big: "11,787", label: "تفاعلًا من حملة واحدة بتكلفة 0.02 درهم للتفاعل" },
         { big: "119", label: "محادثة مع عملاء محتملين بتكلفة 2.61 درهم للمحادثة" },
-        { big: "55,521", label: "متابعًا عبر الجماهير المستهدفة" },
+        { big: "127.5K", label: "تفاعل مع المحتوى خلال نفس الفترة على ميتا" },
       ],
       shots: [
         { src: "proof/meta-overview.webp", cap: "ميتا: نظرة عامة على الحملات" },
@@ -334,6 +344,16 @@ export const content = {
       igCta: "صفحة فيستيفال لاند على إنستغرام",
       igLoading: "جارٍ تحميل المنشور…",
       igOpen: "عرض المنشور على إنستغرام",
+      reelPlay: "تشغيل الفيديو",
+      reelTitle: "أحدث الفيديوهات",
+      reelSub: "ريلز أنتجتها لمسك للأزياء — الشاطئ مول، الدمام.",
+      reelClient: "مسك للأزياء · الشاطئ مول",
+      reels: [
+        { src: "misk-guide", t: "«لا تروحين الشاطئ مول… قبل ما تشوفين هالفيديو»" },
+        { src: "misk-soon", t: "إعلان موقع مسك — «قريباً»" },
+        { src: "misk-chat", t: "«ما عندي شي ألبسه!» — ريل محادثة" },
+        { src: "misk-receipt", t: "خصومات نهاية السنة حتى 80%" },
+      ],
       posters: [
         { src: "work/lavita.webp", alt: "إعلان حفل La Vita Music في فيستيفال لاند عجمان" },
         { src: "work/eid-adha.webp", alt: "تصميم تهنئة عيد الأضحى لفيستيفال لاند عجمان" },

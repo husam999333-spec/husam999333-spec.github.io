@@ -117,7 +117,7 @@ function render(c) {
   const csProof = cs.proof
     .map((p) => {
       const [w, h] = proofDims[p.src];
-      return `<figure class="shot reveal"><button class="zoom" data-full="${IMG}${p.src}" data-cap="${esc(p.cap)}">${img(p.src, p.cap, w, h)}</button><figcaption>${p.cap}</figcaption></figure>`;
+      return `<figure class="shot reveal"><button type="button" class="zoom" data-full="${IMG}${p.src}" data-cap="${esc(p.cap)}">${img(p.src, p.cap, w, h)}</button><figcaption>${p.cap}</figcaption></figure>`;
     })
     .join("");
 
@@ -127,15 +127,18 @@ function render(c) {
     .map((p) => {
       const [w, h] = adDims[p.src];
       const strip = w / h > 5; // very wide KPI strips: keep readable on phones
-      return `<figure class="shot reveal${strip ? " strip" : ""}"><button class="zoom"${strip ? ' dir="ltr"' : ""} data-full="${IMG}${p.src}" data-cap="${esc(p.cap)}">${img(p.src.replace(".webp", "-c.webp"), p.cap, w, h)}</button><figcaption>${p.cap}</figcaption></figure>`;
+      return `<figure class="shot reveal${strip ? " strip" : ""}"><button type="button" class="zoom"${strip ? ' dir="ltr"' : ""} data-full="${IMG}${p.src}" data-cap="${esc(p.cap)}">${img(p.src.replace(".webp", "-c.webp"), p.cap, w, h)}</button><figcaption>${p.cap}</figcaption></figure>`;
     })
     .join("");
 
   const posters = c.creative.posters
-    .map((p, i) => `<button class="poster reveal zoom" style="--d:${(i % 3) * 70}ms" data-full="${IMG}${p.src}" data-cap="${esc(p.alt)}">${img(p.src, p.alt, 680, 850)}</button>`)
+    .map((p, i) => `<button type="button" class="poster reveal zoom" style="--d:${(i % 3) * 70}ms" data-full="${IMG}${p.src}" data-cap="${esc(p.alt)}">${img(p.src, p.alt, 680, 850)}</button>`)
+    .join("");
+  const reels = c.creative.reels
+    .map((r, i) => `<figure class="reel-item reveal" style="--d:${i * 70}ms"><button type="button" class="reel zoom" data-video="/assets/video/${r.src}.mp4" data-cap="${esc(r.t)}" aria-label="${esc(c.creative.reelPlay)}: ${esc(r.t)}">${img("work/" + r.src + ".webp", r.t, 540, 960)}<span class="play">${icon("play")}</span></button><figcaption><b>${r.t}</b><small>${c.creative.reelClient}</small></figcaption></figure>`)
     .join("");
   const videos = c.creative.videos
-    .map((v) => `<button class="vid reveal zoom" data-full="${IMG}${v.src}" data-cap="${esc(v.alt)}">${img(v.src, v.alt, 435, 242)}<span class="play">${icon("play")}</span></button>`)
+    .map((v) => `<button type="button" class="vid reveal zoom" data-full="${IMG}${v.src}" data-cap="${esc(v.alt)}">${img(v.src, v.alt, 435, 242)}<span class="play">${icon("play")}</span></button>`)
     .join("");
 
   const sites = c.sites.items
@@ -181,7 +184,7 @@ function render(c) {
     .join("");
 
   const e = c.education;
-  const certThumb = (k, cap, w, h) => `<button class="cert-pic zoom" data-full="${IMG}certs/${k}.webp" data-cap="${esc(cap)}" aria-label="${esc(e.view)}: ${esc(cap)}"><img src="${IMG}certs/${k}-t.webp" alt="${esc(cap)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>`;
+  const certThumb = (k, cap, w, h) => `<button type="button" class="cert-pic zoom" data-full="${IMG}certs/${k}.webp" data-cap="${esc(cap)}" aria-label="${esc(e.view)}: ${esc(cap)}"><img src="${IMG}certs/${k}-t.webp" alt="${esc(cap)}" width="${w}" height="${h}" loading="lazy" decoding="async"></button>`;
   const certs = e.certs
     .map(
       (x) => `<li class="cert reveal${x.img ? " has-img" : ""}">${x.img ? certThumb(x.img, x.t, 640, 494) : `<span class="cert-ic">${icon("cert")}</span>`}<div class="cert-body">${x.kind ? `<span class="cert-kind">${x.kind}</span>` : ""}<h3 dir="ltr">${x.t}</h3><p><bdi dir="ltr">${x.org}</bdi> · <bdi>${x.when}</bdi></p>${x.id ? `<p class="cid">${e.idLabel}: <code>${x.id}</code></p>` : ""}</div>${x.url ? `<a class="cert-go" href="${x.url}" target="_blank" rel="noopener" aria-label="${e.verify}: ${esc(x.t)}">${e.verify} ${icon("arrow")}</a>` : ""}</li>`
@@ -191,8 +194,8 @@ function render(c) {
   const k = c.contact;
   const contacts = [
     ["mail", k.email, SITE.email, `mailto:${SITE.email}`],
-    ["phone", k.phone, SITE.phoneDisplay, `tel:${SITE.phone}`],
-    ["whatsapp", k.whatsapp, SITE.whatsappDisplay, `https://wa.me/${SITE.whatsapp}`],
+    ["phone", k.phone, SITE.phoneDisplay.replace(/ /g, "&nbsp;"), `tel:${SITE.phone}`],
+    ["whatsapp", k.whatsapp, SITE.whatsappDisplay.replace(/ /g, "&nbsp;"), `https://wa.me/${SITE.whatsapp}`],
     ["linkedin", k.linkedin, k.linkedinVal, SITE.linkedin],
   ]
     .map(
@@ -250,7 +253,7 @@ ${jsonLd(c)}
     <div class="nav-act">
       <a class="lang" href="${c.other}" hreflang="${isAr ? "en" : "ar"}" lang="${isAr ? "en" : "ar"}">${c.otherLabel}</a>
       <a class="btn btn-sm" href="#contact">${c.hire}</a>
-      <button class="burger" aria-label="${c.a11y.menu}" aria-expanded="false" aria-controls="menu">${icon("menu")}</button>
+      <button type="button" class="burger" aria-label="${c.a11y.menu}" aria-expanded="false" aria-controls="menu">${icon("menu")}</button>
     </div>
   </div>
 </header>
@@ -323,8 +326,8 @@ ${jsonLd(c)}
 <section class="sec" id="creative">
   <div class="wrap">
     <div class="sec-head">${head(c.creative.kicker, c.creative.title)}<p class="sec-sub reveal">${c.creative.sub}</p></div>
-    <h3 class="h3 reveal">${c.creative.design}</h3>
-    <div class="posters">${posters}</div>
+    <div class="vid-head reveal"><div><h3 class="h3">${c.creative.reelTitle}</h3><p class="sec-sub">${c.creative.reelSub}</p></div></div>
+    <div class="reels">${reels}</div>
     <div class="ig-head reveal">
       <div><h3 class="h3">${c.creative.igTitle}</h3><p class="sec-sub">${c.creative.igSub}</p><p class="views">${icon("eye")}${c.creative.views}</p></div>
       <a class="btn btn-ghost" href="${SITE.festivalIg}" target="_blank" rel="noopener">${icon("instagram")} ${c.creative.igCta}</a>
@@ -392,8 +395,8 @@ ${jsonLd(c)}
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="${c.a11y.viewer}" hidden>
-  <button class="lb-x" aria-label="${c.lightboxClose}">${icon("close")}</button>
-  <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-x" aria-label="${c.lightboxClose}">${icon("close")}</button>
+  <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><video controls playsinline preload="none" hidden></video><figcaption></figcaption></figure>
 </div>
 <script src="/assets/js/main.js?v=${jsV}" defer></script>
 </body>

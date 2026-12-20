@@ -610,3 +610,34 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 /* ===== Sticky section titles on wide screens ===== */
 @media (min-width: 1081px) { .about > div:first-child { position: sticky; top: 110px; align-self: start; } }
 
+
+/* Recent video work (vertical reels, play in the lightbox) */
+.reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.reel-item { display: grid; gap: 12px; align-content: start; }
+.reel { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); transition: border-color .3s, transform .4s var(--ease), box-shadow .4s; }
+.reel img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.reel::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.12); transition: background .3s; }
+.reel .play { z-index: 1; }
+.reel:hover { border-color: rgba(229,37,28,.7); transform: translateY(-4px); box-shadow: 0 24px 40px -24px rgba(0,0,0,.9); }
+.reel:hover img { transform: scale(1.04); }
+.reel:hover::after { background: rgba(0,0,0,0); }
+.reel:hover .play { transform: scale(1.1); }
+.reel-item figcaption { display: grid; gap: 4px; }
+.reel-item figcaption b { font-size: 14.5px; font-weight: 600; line-height: 1.35; color: var(--text); }
+.reel-item figcaption small { font-size: 12.5px; color: var(--muted); }
+.reels + .ig-head { margin-top: 56px; }
+@media (max-width: 900px) { .reels { grid-template-columns: 1fr 1fr; gap: 12px; } .reel-item figcaption b { font-size: 13.5px; } }
+@media (prefers-reduced-motion: reduce) { .reel, .reel img { transition: none; } }
+.lb video { max-height: 82vh; max-width: 100%; width: auto; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; box-shadow: 0 30px 80px -20px #000; }
+.lb video[hidden], .lb img[hidden] { display: none; }
+
+/* Ad screenshots: overview + audience side by side, the two wide strips full width */
+.shots { grid-template-columns: 1fr 1fr; }
+.shots .shot:nth-child(4) { grid-column: 2; grid-row: 1; }
+.shots .shot:nth-child(2), .shots .shot:nth-child(3) { grid-column: 1 / -1; }
+@media (max-width: 900px) { .shots { grid-template-columns: 1fr; } .shots .shot:nth-child(n) { grid-column: auto; grid-row: auto; } }
+
+/* Footer motto: keep the four words together on small phones */
+@media (max-width: 560px) { .motto { letter-spacing: .08em; font-size: 11px; gap: 8px; flex-wrap: nowrap; } }
+.c-ic + span b { white-space: nowrap; }
+.sec-head + .vid-head { margin-top: 0; }
