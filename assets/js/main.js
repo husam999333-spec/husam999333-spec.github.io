@@ -53,7 +53,7 @@
 
   // Active nav link
   const links = [...d.querySelectorAll(".links a")];
-  const map = { about: "about", services: "services", work: "work", ads: "work", creative: "work", websites: "work", experience: "experience", skills: "experience", education: "experience", contact: "contact" };
+  const map = { about: "about", videos: "work", services: "services", work: "work", ads: "work", creative: "work", websites: "work", experience: "experience", skills: "experience", education: "experience", contact: "contact" };
   if ("IntersectionObserver" in window) {
     const so = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;

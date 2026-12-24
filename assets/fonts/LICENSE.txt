@@ -1,0 +1,5 @@
+Anton, Inter and Cairo are open-source fonts under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Unmodified Latin / Arabic subsets as published by Google Fonts:
+Anton  https://fonts.google.com/specimen/Anton
+Inter  https://fonts.google.com/specimen/Inter
+Cairo  https://fonts.google.com/specimen/Cairo

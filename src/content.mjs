@@ -28,7 +28,7 @@ export const content = {
     hero: {
       eyebrow: "Digital Marketing & Creative Specialist · Saudi Arabia",
       title: ["Turning ideas into", "digital experiences", "that <em>grow brands.</em>"],
-      sub: "6+ years planning paid campaigns, creating content and building websites — turning audience attention into measurable results. Most recently, I helped grow Festival Land Ajman's seasonal visitors from 500K to over 1.2M, lifting peak-day visitors from 4K to 12K and growing its followers from 4K to 55K in the same season.",
+      sub: "6+ years planning paid campaigns, creating content and building websites — turning audience attention into measurable results. Most recently, I helped Festival Land Ajman more than double its visitors in one&nbsp;season.",
       cta1: "See my work", cta2: "Download CV",
       badge: "Open to new opportunities",
       photoAlt: "Husam Abdelfatah, Digital Marketing Specialist, smiling in a navy suit and light blue shirt",
@@ -130,7 +130,8 @@ export const content = {
       igOpen: "View this post on Instagram",
       reelPlay: "Play video",
       igMore: "More on Instagram",
-      reelTitle: "Recent video work",
+      reelKicker: "Video production",
+      reelTitle: "Recent <em>video work.</em>",
       reelSub: "Reels I produced for Misk Fashion and its brands — Al Shatea Mall, Dammam.",
       reelClient: "Misk Fashion · Al Shatea Mall",
       reels: [
@@ -157,13 +158,14 @@ export const content = {
     },
     sites: {
       kicker: "Website projects",
-      title: "Websites I design, <em>build &amp; manage.</em>",
+      title: "Websites I've designed <em>&amp;&nbsp;built.</em>",
       sub: "Mobile-first, fast, SEO-ready and easy to manage — built to turn visitors into customers.",
       visit: "Visit website",
       role: "Role", platform: "Platform", features: "Features",
       roleVal: "Website design & management",
+      // paused: true = the site is offline for now, so the card shows its picture without a link. Remove it when the site is back.
       items: [
-        { n: "Festival Land Ajman", url: "https://festivalland.ae/", host: "festivalland.ae", img: "sites/festival.webp", d: "Official website for Festival Land Ajman, showcasing attractions, events, tickets and visitor information.", f: "Attractions, Events, Gallery, Plan Your Visit, Contact" },
+        { n: "Festival Land Ajman", paused: true, url: "https://festivalland.ae/", host: "festivalland.ae", img: "sites/festival.webp", d: "Official website for Festival Land Ajman, showcasing attractions, events, tickets and visitor information.", f: "Attractions, Events, Gallery, Plan Your Visit, Contact" },
         { n: "Happy Lands", url: "https://happylands.ae/", host: "happylands.ae", img: "sites/happylands.webp", d: "Website for an indoor family playground, highlighting attractions, birthday parties and family experiences.", f: "Attractions, Birthday Parties, Gallery, Projects, Contact" },
         { n: "Kayla Medical Center", url: "https://www.kaylamedicalcenter.com/", host: "kaylamedicalcenter.com", img: "sites/kayla.webp", d: "Aesthetic & wellness clinic in Dubai — designed to showcase treatments and make booking a consultation easy.", f: "Services, Treatments, Doctors, Offers, Before & After" },
       ],
@@ -245,8 +247,8 @@ export const content = {
     skip: "تخطَّ إلى المحتوى",
     hero: {
       eyebrow: "أخصائي تسويق رقمي وصناعة محتوى · السعودية",
-      title: ["أحوّل الأفكار إلى", "تجارب رقمية", "<em>تُنمّي العلامات التجارية.</em>"],
-      sub: "أكثر من 6 سنوات في تخطيط الحملات الإعلانية الممولة، وصناعة المحتوى، وبناء المواقع، وتحويل اهتمام الجمهور إلى نتائج قابلة للقياس. وآخر إنجازاتي: المساهمة في رفع زوار فيستيفال لاند عجمان في الموسم من 500 ألف إلى أكثر من 1.2 مليون زائر، وزوار أعلى يوم من 4 آلاف إلى 12 ألف، مع تنمية متابعيه من 4 آلاف إلى 55 ألف خلال الموسم نفسه.",
+      title: ["أحوّل الأفكار إلى", "تجارب رقمية", "<em>تُنمّي العلامات <span class=\"brk\">التجارية.</span></em>"],
+      sub: "أكثر من 6 سنوات في تخطيط الحملات الإعلانية الممولة، وصناعة المحتوى، وبناء المواقع، وتحويل اهتمام الجمهور إلى نتائج قابلة للقياس. وآخر إنجازاتي: المساهمة في رفع زوار فيستيفال لاند عجمان إلى أكثر من الضعف خلال موسم&nbsp;واحد.",
       cta1: "شاهد أعمالي", cta2: "تحميل السيرة الذاتية",
       badge: "متاح لفرص عمل جديدة",
       photoAlt: "حسام عبدالفتاح، أخصائي تسويق رقمي، مبتسمًا ببدلة كحلية وقميص أزرق فاتح",
@@ -348,7 +350,8 @@ export const content = {
       igOpen: "عرض المنشور على إنستغرام",
       reelPlay: "تشغيل الفيديو",
       igMore: "المزيد على إنستغرام",
-      reelTitle: "أحدث الفيديوهات",
+      reelKicker: "إنتاج الفيديو",
+      reelTitle: "أحدث <em>الفيديوهات.</em>",
       reelSub: "ريلز أنتجتها لمسك للأزياء وعلاماتها — الشاطئ مول، الدمام.",
       reelClient: "مسك للأزياء · الشاطئ مول",
       reels: [
@@ -375,13 +378,13 @@ export const content = {
     },
     sites: {
       kicker: "مشاريع المواقع",
-      title: "مواقع صمّمتها <em>وطوّرتها وأديرها.</em>",
+      title: "مواقع صمّمتها <em>وطوّرتها.</em>",
       sub: "مواقع متجاوبة مع الجوال، سريعة، ومهيأة لمحركات البحث، وسهلة الإدارة؛ مصممة لتحويل الزوار إلى عملاء.",
       visit: "زيارة الموقع",
       role: "الدور", platform: "المنصة", features: "الأقسام",
       roleVal: "تصميم الموقع وإدارته",
       items: [
-        { n: "فيستيفال لاند عجمان", url: "https://festivalland.ae/", host: "festivalland.ae", img: "sites/festival.webp", d: "الموقع الرسمي لفيستيفال لاند عجمان، يعرض الألعاب والفعاليات والتذاكر ومعلومات الزوار.", f: "الألعاب، الفعاليات، المعرض، خطط لزيارتك، تواصل" },
+        { n: "فيستيفال لاند عجمان", paused: true, url: "https://festivalland.ae/", host: "festivalland.ae", img: "sites/festival.webp", d: "الموقع الرسمي لفيستيفال لاند عجمان، يعرض الألعاب والفعاليات والتذاكر ومعلومات الزوار.", f: "الألعاب، الفعاليات، المعرض، خطط لزيارتك، تواصل" },
         { n: "هابي لاندز", url: "https://happylands.ae/", host: "happylands.ae", img: "sites/happylands.webp", d: "موقع لمدينة ألعاب داخلية للعائلات، يبرز الألعاب وحفلات أعياد الميلاد والتجارب العائلية.", f: "الألعاب، حفلات الميلاد، المعرض، المشاريع، تواصل" },
         { n: "مركز كايلا الطبي", url: "https://www.kaylamedicalcenter.com/", host: "kaylamedicalcenter.com", img: "sites/kayla.webp", d: "عيادة تجميل وعناية في دبي، صُمم موقعها لعرض العلاجات وتسهيل حجز الاستشارات.", f: "الخدمات، العلاجات، الأطباء، العروض، قبل وبعد" },
       ],

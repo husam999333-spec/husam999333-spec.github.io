@@ -40,6 +40,15 @@ const icon = (n, cls = "i") =>
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const img = (src, alt, w, h, extra = "") =>
   `<img src="${IMG}${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" ${extra}>`;
+// Fonts live in assets/fonts, so the first paint never waits for another server. Each page gets only the fonts it uses.
+const LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+const ARABIC = "U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC";
+const face = (family, weight, file, range) => `@font-face{font-family:"${family}";font-style:normal;font-weight:${weight};font-display:swap;src:url(/assets/fonts/${file}.woff2) format("woff2");unicode-range:${range}}`;
+const ANTON = face("Anton", 400, "anton-latin", LATIN);
+const FONTS = {
+  en: { css: ANTON + face("Inter", "400 700", "inter-latin", LATIN), preload: ["anton-latin", "inter-latin"] },
+  ar: { css: ANTON + face("Cairo", "400 900", "cairo-arabic", ARABIC) + face("Cairo", "400 900", "cairo-latin", LATIN), preload: ["cairo-arabic", "cairo-latin"] }, // both: the spaces between Arabic words come from the Latin file
+};
 const LOGO_MARK = `<svg class="logo-mark" viewBox="0 0 862 577" aria-hidden="true"><path fill="currentColor" d="M0 0 L145 0 L145 207 L398 207 L523 0 L862 577 L707 577 L658 488 L436 488 L501 368 L595 368 L523 228 L332 577 L177 577 L323 329 L145 329 L145 577 L0 577 Z"/></svg>`;
 const head = (k, title) => `<p class="kicker reveal">${k}</p><h2 class="h2 reveal">${title}</h2>`;
 
@@ -78,9 +87,7 @@ function jsonLd(c) {
 
 function render(c) {
   const isAr = c.lang === "ar";
-  const fonts = isAr
-    ? "https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap"
-    : "https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap";
+  const fonts = FONTS[c.lang];
   const og = `${SITE.url}/assets/og-${c.lang}.jpg?v=6`;
   const N = c.nav;
 
@@ -144,10 +151,10 @@ function render(c) {
   const sites = c.sites.items
     .map(
       (s, i) => `<article class="site reveal" style="--d:${i * 80}ms">
-        <a class="browser" href="${s.url}" target="_blank" rel="noopener" aria-label="${esc(c.sites.visit + ": " + s.n)}">
+        ${s.paused ? '<div class="browser">' : `<a class="browser" href="${s.url}" target="_blank" rel="noopener" aria-label="${esc(c.sites.visit + ": " + s.n)}">`}
           <span class="bar" dir="ltr"><i></i><i></i><i></i><span class="addr">${s.host}</span></span>
           ${img(s.img, s.n, 1200, 750)}
-        </a>
+        ${s.paused ? "</div>" : "</a>"}
         <div class="site-body">
           <h3>${s.n}</h3><p>${s.d}</p>
           <dl>
@@ -155,7 +162,7 @@ function render(c) {
             <div><dt>${c.sites.role}</dt><dd>${c.sites.roleVal}</dd></div>
             <div><dt>${c.sites.platform}</dt><dd>WordPress</dd></div>
           </dl>
-          <a class="link" href="${s.url}" target="_blank" rel="noopener">${c.sites.visit} ${icon("arrow")}</a>
+          ${s.paused ? "" : `<a class="link" href="${s.url}" target="_blank" rel="noopener">${c.sites.visit} ${icon("arrow")}</a>`}
         </div>
       </article>`
     )
@@ -234,17 +241,16 @@ function render(c) {
 <meta name="twitter:image" content="${og}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${fonts}">
+${fonts.preload.map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/${f}.woff2" crossorigin>`).join("\n")}
 <link rel="preload" as="image" href="${IMG}husam-hero-dark.webp" fetchpriority="high">
+<style>${fonts.css}</style>
 <link rel="stylesheet" href="/assets/css/style.css?v=${cssV}">
 ${jsonLd(c)}
 </head>
 <body>
 <a class="skip" href="#main">${c.skip}</a>
 <div class="progress" aria-hidden="true"></div>
-<header class="nav" id="top">
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="${c.path}" aria-label="${c.name}">${LOGO_MARK}<span class="logo-name"><b>${c.first.toUpperCase()}</b><b>${c.last.toUpperCase()}</b></span></a>
     <nav class="links" id="menu" aria-label="${c.a11y.mainNav}">
@@ -260,7 +266,7 @@ ${jsonLd(c)}
 
 <main id="main">
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><span class="ghost">${isAr ? "تسويق" : "MARKETING"}</span></div>
+  <div class="hero-bg" aria-hidden="true">${isAr ? "" : `<span class="ghost">MARKETING</span>`}</div>
   <div class="wrap hero-in">
     <div class="hero-txt">
       <p class="avail"><span class="dot"></span>${c.hero.badge}</p>
@@ -294,14 +300,21 @@ ${jsonLd(c)}
   </div>
 </section>
 
-<section class="sec sec-alt" id="services">
+<section class="sec sec-alt" id="videos">
+  <div class="wrap">
+    <div class="sec-head">${head(c.creative.reelKicker, c.creative.reelTitle)}<p class="sec-sub reveal">${c.creative.reelSub}</p></div>
+    <div class="reels">${reels}</div>
+  </div>
+</section>
+
+<section class="sec" id="services">
   <div class="wrap">
     <div class="sec-head">${head(c.services.kicker, c.services.title)}</div>
     <div class="svc-grid">${services}</div>
   </div>
 </section>
 
-<section class="sec" id="work">
+<section class="sec sec-alt" id="work">
   <div class="wrap">
     <div class="cs-head">
       <div>${head(cs.kicker + " — " + cs.client, cs.title)}</div>
@@ -315,7 +328,7 @@ ${jsonLd(c)}
   </div>
 </section>
 
-<section class="sec sec-alt" id="ads">
+<section class="sec" id="ads">
   <div class="wrap">
     <div class="sec-head">${head(c.ads.kicker, c.ads.title)}<p class="sec-sub reveal">${c.ads.sub}</p></div>
     <div class="kpis">${adsKpis}</div>
@@ -323,11 +336,9 @@ ${jsonLd(c)}
   </div>
 </section>
 
-<section class="sec" id="creative">
+<section class="sec sec-alt" id="creative">
   <div class="wrap">
     <div class="sec-head">${head(c.creative.kicker, c.creative.title)}<p class="sec-sub reveal">${c.creative.sub}</p></div>
-    <div class="vid-head reveal"><div><h3 class="h3">${c.creative.reelTitle}</h3><p class="sec-sub">${c.creative.reelSub}</p></div></div>
-    <div class="reels">${reels}</div>
     <div class="ig-head reveal">
       <div><h3 class="h3">${c.creative.igTitle}</h3><p class="sec-sub">${c.creative.igSub}</p><p class="views">${icon("eye")}${c.creative.views}</p></div>
       <a class="btn btn-ghost" href="${SITE.festivalIg}" target="_blank" rel="noopener">${icon("instagram")} ${c.creative.igCta}</a>
@@ -343,28 +354,28 @@ ${jsonLd(c)}
   </div>
 </section>
 
-<section class="sec sec-alt" id="websites">
+<section class="sec" id="websites">
   <div class="wrap">
     <div class="sec-head">${head(c.sites.kicker, c.sites.title)}<p class="sec-sub reveal">${c.sites.sub}</p></div>
     <div class="sites">${sites}</div>
   </div>
 </section>
 
-<section class="sec" id="experience">
+<section class="sec sec-alt" id="experience">
   <div class="wrap two">
     <div>${head(c.experience.kicker, c.experience.title)}</div>
     <div class="jobs">${jobs}</div>
   </div>
 </section>
 
-<section class="sec sec-alt" id="skills">
+<section class="sec" id="skills">
   <div class="wrap">
     <div class="sec-head">${head(c.skills.kicker, c.skills.title)}</div>
     <div class="skills">${skills}</div>
   </div>
 </section>
 
-<section class="sec" id="education">
+<section class="sec sec-alt" id="education">
   <div class="wrap two">
     <div>${head(e.kicker, e.title)}
       <div class="degree reveal"><span class="cert-ic">${icon("cap")}</span><div><h3>${e.degree.t}</h3><p>${e.degree.org}</p><p class="cid">${e.degree.when}</p></div></div>
