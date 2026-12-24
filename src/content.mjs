@@ -10,7 +10,7 @@ export const SITE = {
   cv: "/assets/Husam-Abdelfatah-CV.pdf",
   festivalIg: "https://www.instagram.com/ajman_festivalland/",
   bariqIg: "https://www.instagram.com/bariq_44/",
-  igPosts: ["DYuYT4kDIJL", "DW3qS_aloeO", "DWEwn_jAVRH", "DWExZFBDKD0", "DWEvINQjrho", "DU3cKl1DlyQ", "DSfwdR-k4Zy", "DRsIvsrk-n0"],
+  igPosts: ["DYuYT4kDIJL", "DW3qS_aloeO", "DWEwn_jAVRH",  "DWEvINQjrho", "DU3cKl1DlyQ", "DSfwdR-k4Zy", "DRsIvsrk-n0"],
 };
 
 export const content = {
@@ -129,10 +129,12 @@ export const content = {
       igLoading: "Loading Instagram post…",
       igOpen: "View this post on Instagram",
       reelPlay: "Play video",
+      igMore: "More on Instagram",
       reelTitle: "Recent video work",
-      reelSub: "Reels I produced for Misk Fashion — Al Shatea Mall, Dammam.",
+      reelSub: "Reels I produced for Misk Fashion and its brands — Al Shatea Mall, Dammam.",
       reelClient: "Misk Fashion · Al Shatea Mall",
       reels: [
+        { src: "greyder-beat", t: "“Every step has a beat”", c: "Greyder · Al Shatea Mall" },
         { src: "misk-guide", t: "“Don't go to Al Shatea Mall… before you watch this”" },
         { src: "misk-soon", t: "Website teaser — “Coming soon”" },
         { src: "misk-chat", t: "“Nothing to wear!” chat reel" },
@@ -345,10 +347,12 @@ export const content = {
       igLoading: "جارٍ تحميل المنشور…",
       igOpen: "عرض المنشور على إنستغرام",
       reelPlay: "تشغيل الفيديو",
+      igMore: "المزيد على إنستغرام",
       reelTitle: "أحدث الفيديوهات",
-      reelSub: "ريلز أنتجتها لمسك للأزياء — الشاطئ مول، الدمام.",
+      reelSub: "ريلز أنتجتها لمسك للأزياء وعلاماتها — الشاطئ مول، الدمام.",
       reelClient: "مسك للأزياء · الشاطئ مول",
       reels: [
+        { src: "greyder-beat", t: "«لكل خطوة إيقاع»", c: "قرايدر · الشاطئ مول" },
         { src: "misk-guide", t: "«لا تروحين الشاطئ مول… قبل ما تشوفين هالفيديو»" },
         { src: "misk-soon", t: "إعلان موقع مسك — «قريباً»" },
         { src: "misk-chat", t: "«ما عندي شي ألبسه!» — ريل محادثة" },

@@ -641,3 +641,18 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 @media (max-width: 560px) { .motto { letter-spacing: .08em; font-size: 11px; gap: 8px; flex-wrap: nowrap; } }
 .c-ic + span b { white-space: nowrap; }
 .sec-head + .vid-head { margin-top: 0; }
+
+/* Reels: 5 across on desktop, swipeable row on tablet and phone */
+.reels { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1080px) {
+  .reels { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 30%; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 6px 12px; scrollbar-width: thin; scrollbar-color: var(--red) transparent; overscroll-behavior-x: contain; }
+  .reel-item { scroll-snap-align: start; }
+}
+@media (max-width: 640px) { .reels { grid-auto-columns: 46%; margin-inline-end: -16px; padding-inline-end: 16px; } }
+
+/* Last Instagram tile: link to the full page */
+.ig-more { display: grid; place-content: center; justify-items: center; gap: 10px; padding: 18px; text-align: center; background: linear-gradient(160deg, var(--red-soft), var(--card)); border: 1px solid rgba(229,37,28,.35); }
+.ig-more .i { width: 34px; height: 34px; color: var(--red-hi); }
+.ig-more b { font-size: 15px; color: var(--text); }
+.ig-more span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.ig-more:hover { border-color: var(--red); }

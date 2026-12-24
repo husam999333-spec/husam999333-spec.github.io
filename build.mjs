@@ -135,7 +135,7 @@ function render(c) {
     .map((p, i) => `<button type="button" class="poster reveal zoom" style="--d:${(i % 3) * 70}ms" data-full="${IMG}${p.src}" data-cap="${esc(p.alt)}">${img(p.src, p.alt, 680, 850)}</button>`)
     .join("");
   const reels = c.creative.reels
-    .map((r, i) => `<figure class="reel-item reveal" style="--d:${i * 70}ms"><button type="button" class="reel zoom" data-video="/assets/video/${r.src}.mp4" data-cap="${esc(r.t)}" aria-label="${esc(c.creative.reelPlay)}: ${esc(r.t)}">${img("work/" + r.src + ".webp", r.t, 540, 960)}<span class="play">${icon("play")}</span></button><figcaption><b>${r.t}</b><small>${c.creative.reelClient}</small></figcaption></figure>`)
+    .map((r, i) => `<figure class="reel-item reveal" style="--d:${i * 70}ms"><button type="button" class="reel zoom" data-video="/assets/video/${r.src}.mp4" data-cap="${esc(r.t)}" aria-label="${esc(c.creative.reelPlay)}: ${esc(r.t)}">${img("work/" + r.src + ".webp", r.t, 540, 960)}<span class="play">${icon("play")}</span></button><figcaption><b>${r.t}</b><small>${r.c || c.creative.reelClient}</small></figcaption></figure>`)
     .join("");
   const videos = c.creative.videos
     .map((v) => `<button type="button" class="vid reveal zoom" data-full="${IMG}${v.src}" data-cap="${esc(v.alt)}">${img(v.src, v.alt, 435, 242)}<span class="play">${icon("play")}</span></button>`)
@@ -338,6 +338,7 @@ ${jsonLd(c)}
           (id, i) => `<a class="ig-tile reveal" style="--d:${(i % 4) * 60}ms" href="https://www.instagram.com/p/${id}/" target="_blank" rel="noopener" aria-label="${esc(c.creative.igOpen)}"><img src="${IMG}ig/${id}.webp" alt="" width="432" height="540" loading="lazy" decoding="async"><span class="ig-ov">${icon("instagram")}<span>${c.creative.igOpen}</span></span></a>`
         )
         .join("")}
+      <a class="ig-tile ig-more reveal" dir="${c.dir}" href="${SITE.festivalIg}" target="_blank" rel="noopener">${icon("instagram")}<b dir="ltr">@ajman_festivalland</b><span>${c.creative.igMore}</span></a>
     </div>
   </div>
 </section>
