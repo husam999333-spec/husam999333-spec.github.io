@@ -10,6 +10,7 @@ export const SITE = {
   cv: "/assets/Husam-Abdelfatah-CV.pdf",
   festivalIg: "https://www.instagram.com/ajman_festivalland/",
   bariqIg: "https://www.instagram.com/bariq_44/",
+  miskIg: "https://www.instagram.com/misk.fashion.ksa/",
   igPosts: ["DYuYT4kDIJL", "DW3qS_aloeO", "DWEwn_jAVRH",  "DWEvINQjrho", "DU3cKl1DlyQ", "DSfwdR-k4Zy", "DRsIvsrk-n0"],
 };
 
@@ -28,7 +29,7 @@ export const content = {
     hero: {
       eyebrow: "Digital Marketing & Creative Specialist · Saudi Arabia",
       title: ["Turning ideas into", "digital experiences", "that <em>grow brands.</em>"],
-      sub: "6+ years planning paid campaigns, creating content and building websites — turning audience attention into measurable results. Most recently, I helped Festival Land Ajman more than double its visitors in one&nbsp;season.",
+      sub: "6+ years planning paid campaigns, creating content and building websites — turning audience attention into measurable results. I helped Festival Land Ajman more than double its visitors in one season, and now work with Misk Fashion in&nbsp;Dammam.",
       cta1: "See my work", cta2: "Download CV",
       badge: "Open to new opportunities",
       photoAlt: "Husam Abdelfatah, Digital Marketing Specialist, smiling in a navy suit and light blue shirt",
@@ -51,7 +52,7 @@ export const content = {
         "I bring strategy, creativity and technology together — paid advertising, social media, content, design and websites — and measure everything by results, while keeping up with the latest platforms and AI-powered tools.",
       ],
       facts: [
-        ["Based in", "Saudi Arabia"],
+        ["Based in", "Dammam, Saudi Arabia"],
         ["Status", "Open to new opportunities"],
         ["Background", "B.Sc. Information Technology"],
         ["Languages", "Arabic · English"],
@@ -132,7 +133,7 @@ export const content = {
       igMore: "More on Instagram",
       reelKicker: "Video production",
       reelTitle: "Recent <em>video work.</em>",
-      reelSub: "Reels I produced for Misk Fashion and its brands — Al Shatea Mall, Dammam.",
+      reelSub: "Reels I produce for Misk Fashion and Al Shatea Mall in Dammam, where I also manage the social pages and TikTok ads.",
       reelClient: "Misk Fashion · Al Shatea Mall",
       reels: [
         { src: "greyder-beat", t: "“Every step has a beat”", c: "Greyder · Al Shatea Mall" },
@@ -175,6 +176,16 @@ export const content = {
       title: "Where I've <em>made an impact.</em>",
       jobs: [
         {
+          when: "Oct 2026 — Present", role: "Freelance Digital Marketing & Creative Specialist", org: "Misk Fashion & Al Shatea Mall", where: "Dammam, KSA",
+          links: [{ href: "https://www.instagram.com/misk.fashion.ksa/", label: "@misk.fashion.ksa", icon: "instagram" }, { href: "#videos", text: "Watch the videos", icon: "play" }],
+          points: [
+            "Film and edit short videos for Al Shatea Mall and three fashion brands: Perspective, NetWork and Greyder — 20+ videos so far.",
+            "Manage the social media pages: content ideas, Saudi-dialect scripts, covers, captions and publishing.",
+            "Run TikTok ad campaigns for views, followers and leads, and use the results to improve each new video.",
+            "Build the Misk Fashion website and product catalog on WordPress and WooCommerce (in development).",
+          ],
+        },
+        {
           when: "2023 — 2026", role: "Digital Marketing Specialist", org: "Festival Land Ajman", where: "Ajman, UAE",
           badge: "Employee of the Year 2025",
           link: { href: "https://www.instagram.com/ajman_festivalland/", label: "@ajman_festivalland" },
@@ -188,10 +199,11 @@ export const content = {
         },
         {
           when: "2020 — 2026", role: "Digital Marketing & Creative Specialist", org: "Freelance · Independent clients", where: "UAE",
-          clients: [{ name: "Bariq", href: "https://www.instagram.com/bariq_44/", handle: "@bariq_44", what: "Paid advertising & social media management" }],
+          clients: [{ name: "Bariq", href: "https://www.instagram.com/bariq_44/", handle: "@bariq_44", what: "Paid advertising & social media management" }, { name: "Kayla Medical Center", href: "https://www.kaylamedicalcenter.com/", icon: "globe", what: "Website design & management" }],
           clientsLabel: "Client",
           points: [
-            "Managed paid advertising campaigns and social media accounts for Bariq (@bariq_44).",
+            "Managed paid advertising campaigns and social media accounts for Bariq (Jan 2025 — Feb 2026).",
+            "Designed and managed the WordPress website of Kayla Medical Center in Dubai (2025 — 2026).",
             "Delivered digital marketing, social media management, graphic design and paid advertising for clients in the jewelry, real estate and fashion industries.",
           ],
         },
@@ -248,7 +260,7 @@ export const content = {
     hero: {
       eyebrow: "أخصائي تسويق رقمي وصناعة محتوى · السعودية",
       title: ["أحوّل الأفكار إلى", "تجارب رقمية", "<em>تُنمّي العلامات <span class=\"brk\">التجارية.</span></em>"],
-      sub: "أكثر من 6 سنوات في تخطيط الحملات الإعلانية الممولة، وصناعة المحتوى، وبناء المواقع، وتحويل اهتمام الجمهور إلى نتائج قابلة للقياس. وآخر إنجازاتي: المساهمة في رفع زوار فيستيفال لاند عجمان إلى أكثر من الضعف خلال موسم&nbsp;واحد.",
+      sub: "أكثر من 6 سنوات في تخطيط الحملات الإعلانية الممولة، وصناعة المحتوى، وبناء المواقع، وتحويل اهتمام الجمهور إلى نتائج قابلة للقياس. ساهمت في رفع زوار فيستيفال لاند عجمان إلى أكثر من الضعف خلال موسم واحد، وأعمل حاليًا مع مسك للأزياء في&nbsp;الدمام.",
       cta1: "شاهد أعمالي", cta2: "تحميل السيرة الذاتية",
       badge: "متاح لفرص عمل جديدة",
       photoAlt: "حسام عبدالفتاح، أخصائي تسويق رقمي، مبتسمًا ببدلة كحلية وقميص أزرق فاتح",
@@ -271,7 +283,7 @@ export const content = {
         "أجمع بين الاستراتيجية والإبداع والتقنية — من الإعلانات الممولة والسوشيال ميديا إلى المحتوى والتصميم والمواقع — وأقيس كل شيء بالنتائج، مع مواكبة دائمة لأحدث المنصات وأدوات الذكاء الاصطناعي.",
       ],
       facts: [
-        ["المقر", "المملكة العربية السعودية"],
+        ["المقر", "الدمام، السعودية"],
         ["الحالة", "متاح لفرص عمل جديدة"],
         ["المؤهل", "بكالوريوس تقنية المعلومات"],
         ["اللغات", "العربية · الإنجليزية"],
@@ -352,7 +364,7 @@ export const content = {
       igMore: "المزيد على إنستغرام",
       reelKicker: "إنتاج الفيديو",
       reelTitle: "أحدث <em>الفيديوهات.</em>",
-      reelSub: "ريلز أنتجتها لمسك للأزياء وعلاماتها — الشاطئ مول، الدمام.",
+      reelSub: "ريلز أنتجها لمسك للأزياء والشاطئ مول في الدمام، وأدير لهم أيضًا صفحات التواصل وإعلانات تيك توك.",
       reelClient: "مسك للأزياء · الشاطئ مول",
       reels: [
         { src: "greyder-beat", t: "«لكل خطوة إيقاع»", c: "قرايدر · الشاطئ مول" },
@@ -394,6 +406,16 @@ export const content = {
       title: "أين <em>صنعت الفرق.</em>",
       jobs: [
         {
+          when: "أكتوبر 2026 — الآن", role: "أخصائي تسويق رقمي ومحتوى إبداعي", org: "مسك للأزياء والشاطئ مول", where: "عمل حر · الدمام، السعودية",
+          links: [{ href: "https://www.instagram.com/misk.fashion.ksa/", label: "@misk.fashion.ksa", icon: "instagram" }, { href: "#videos", text: "شاهد الفيديوهات", icon: "play" }],
+          points: [
+            "تصوير ومونتاج الفيديوهات القصيرة للشاطئ مول وثلاث علامات أزياء (<bdi>Perspective</bdi>، <bdi>NetWork</bdi>، <bdi>Greyder</bdi>)، أكثر من 20 فيديو حتى الآن.",
+            "إدارة صفحات التواصل: أفكار المحتوى، والسيناريوهات باللهجة السعودية، والأغلفة، والنصوص، والنشر.",
+            "إدارة حملات تيك توك لزيادة المشاهدات والمتابعين والعملاء المحتملين، والاستفادة من نتائجها في تحسين كل فيديو جديد.",
+            "بناء موقع مسك للأزياء وكتالوج منتجاته على ووردبريس وووكومرس (قيد التطوير).",
+          ],
+        },
+        {
           when: "2023 — 2026", role: "أخصائي تسويق رقمي", org: "فيستيفال لاند عجمان", where: "عجمان، الإمارات",
           badge: "موظف العام 2025",
           link: { href: "https://www.instagram.com/ajman_festivalland/", label: "@ajman_festivalland" },
@@ -407,10 +429,11 @@ export const content = {
         },
         {
           when: "2020 — 2026", role: "أخصائي تسويق رقمي ومحتوى إبداعي", org: "عمل حر · عملاء مستقلون", where: "الإمارات",
-          clients: [{ name: "Bariq", href: "https://www.instagram.com/bariq_44/", handle: "@bariq_44", what: "الإعلانات الممولة وإدارة السوشيال ميديا" }],
+          clients: [{ name: "Bariq", href: "https://www.instagram.com/bariq_44/", handle: "@bariq_44", what: "الإعلانات الممولة وإدارة السوشيال ميديا" }, { name: "مركز كايلا الطبي", href: "https://www.kaylamedicalcenter.com/", icon: "globe", what: "تصميم الموقع وإدارته" }],
           clientsLabel: "عميل",
           points: [
-            "إدارة الحملات الإعلانية الممولة وحسابات السوشيال ميديا لعلامة <bdi>Bariq</bdi> (<bdi>@bariq_44</bdi>).",
+            "إدارة الحملات الإعلانية الممولة وحسابات السوشيال ميديا لعلامة <bdi>Bariq</bdi> (يناير 2025 — فبراير 2026).",
+            "تصميم موقع مركز كايلا الطبي في دبي وإدارته على ووردبريس (2025 — 2026).",
             "تقديم خدمات التسويق الرقمي وإدارة السوشيال ميديا والتصميم الجرافيكي والإعلانات الممولة لعملاء في قطاعات المجوهرات والعقارات والأزياء.",
           ],
         },

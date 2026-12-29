@@ -33,6 +33,7 @@ const ICONS = {
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/>',
 };
 const icon = (n, cls = "i") =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -65,7 +66,7 @@ function jsonLd(c) {
     image: `${SITE.url}${IMG}husam-hero-dark.webp`,
     email: `mailto:${SITE.email}`,
     telephone: SITE.phone,
-    address: { "@type": "PostalAddress", addressCountry: "SA" },
+    address: { "@type": "PostalAddress", addressLocality: "Dammam", addressCountry: "SA" },
     alumniOf: { "@type": "CollegeOrUniversity", name: "Sudan Academy for Banking & Financial Sciences" },
     award: "Employee of the Year 2025 — Festival Land Ajman",
     knowsAbout: c.knowsAbout,
@@ -98,7 +99,7 @@ function render(c) {
     .join("");
 
   const marqueeItems = ["Meta Ads", "Google Ads", "TikTok", "Snapchat", "Instagram", "YouTube", "WordPress", "Photoshop", "Premiere Pro", "Illustrator", "Google Analytics", "SEO", "AI Marketing"];
-  const BRANDS = [["Festival Land Ajman", "festival-land", "فيستيفال لاند عجمان"], ["Happy Lands", "happy-lands", "هابي لاندز"], ["Bariq", "bariq", "البريق"], ["Kayla Medical Center", "kayla", "مركز كايلا الطبي"], ["Anatomi", "anatomi", "أناتومي"]];
+  const BRANDS = [["Misk Fashion", "misk-fashion", "مسك للأزياء"], ["Festival Land Ajman", "festival-land", "فيستيفال لاند عجمان"], ["Happy Lands", "happy-lands", "هابي لاندز"], ["Bariq", "bariq", "البريق"], ["Kayla Medical Center", "kayla", "مركز كايلا الطبي"], ["Anatomi", "anatomi", "أناتومي"]];
   const marquee = marqueeItems.map((m) => `<span>${m}</span><i aria-hidden="true">✦</i>`).join("");
 
   const services = c.services.items
@@ -178,7 +179,8 @@ function render(c) {
           <div class="job-tags">
           ${j.badge ? `<p class="badge-award">${icon("award")}${j.badge}</p>` : ""}
           ${j.link ? `<a class="ig-chip" href="${j.link.href}" target="_blank" rel="noopener" dir="ltr">${icon("instagram")}${j.link.label}</a>` : ""}
-          ${(j.clients || []).map((cl) => `<a class="ig-chip" href="${cl.href}" target="_blank" rel="noopener"><span class="ig-k">${j.clientsLabel}:</span> <b>${cl.name}</b> <span dir="ltr">${icon("instagram")}${cl.handle}</span></a>`).join("")}
+          ${(j.links || []).map((l) => `<a class="ig-chip" href="${l.href}"${l.href.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}${l.label ? ' dir="ltr"' : ""}>${icon(l.icon)}${l.label || l.text}</a>`).join("")}
+          ${(j.clients || []).map((cl) => `<a class="ig-chip" href="${cl.href}" target="_blank" rel="noopener"><span class="ig-k">${j.clientsLabel}:</span> <b>${cl.name}</b> <span dir="ltr">${icon(cl.icon || "instagram")}${cl.handle || ""}</span></a>`).join("")}
           </div>
           <ul>${j.points.map((p) => `<li>${p}</li>`).join("")}</ul>
         </div>
@@ -288,7 +290,7 @@ ${jsonLd(c)}
   <div class="wrap"><ul class="stats">${stats}</ul></div>
 </section>
 
-<div class="brands"><div class="wrap brands-in"><p class="brands-k">${c.brandsLabel}</p><ul dir="ltr">${BRANDS.map(([en, f, ar], i) => { const n = c.lang === "ar" ? ar : en; return `<li class="reveal" style="--d:${i * 60}ms"><img src="${IMG}brands/${f}.webp" alt="${n}" width="480" height="300" loading="lazy" decoding="async"><span>${n}</span></li>`; }).join("")}</ul></div></div>
+<div class="brands"><div class="wrap brands-in"><p class="brands-k">${c.brandsLabel}</p><ul>${BRANDS.map(([en, f, ar], i) => { const n = c.lang === "ar" ? ar : en; return `<li class="reveal" style="--d:${i * 60}ms"><img src="${IMG}brands/${f}.webp" alt="${n}" width="480" height="300" loading="lazy" decoding="async"><span>${n}</span></li>`; }).join("")}</ul></div></div>
 
 <section class="sec" id="about">
   <div class="wrap about">
